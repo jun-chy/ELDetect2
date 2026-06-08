@@ -1,0 +1,15 @@
+{
+  "devices": {
+    "general": [
+      "default",
+      "tablet"
+    ]
+  },
+  "development": {
+
+    "addedSysCaps": [
+
+      "SystemCapability.AI.MindSporeLite"
+    ]
+  }
+}

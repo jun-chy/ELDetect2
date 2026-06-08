@@ -1,0 +1,215 @@
+{
+  "string" : [ {
+    "name" : "module_desc",
+    "value" : "module description"
+  }, {
+    "name" : "EntryAbility_desc",
+    "value" : "description"
+  }, {
+    "name" : "EntryAbility_label",
+    "value" : "能效标签检测系统"
+  }, {
+    "name" : "defaultForm_label",
+    "value" : "form_label"
+  }, {
+    "name" : "defaultForm_desc",
+    "value" : "form_description"
+  }, {
+    "name" : "EntryFormAbility_desc",
+    "value" : "form_description"
+  }, {
+    "name" : "EntryFormAbility_label",
+    "value" : "form_label"
+  }, {
+    "name" : "widget_desc",
+    "value" : "This is a service widget."
+  }, {
+    "name" : "widget_display_name",
+    "value" : "widget"
+  }, {
+    "name" : "widget1_desc",
+    "value" : "This is a service widget."
+  }, {
+    "name" : "widget1_display_name",
+    "value" : "widget1"
+  }, {
+    "name" : "permission_read_imagevideo_reason",
+    "value" : "需要读取图片和视频文件"
+  }, {
+    "name" : "qi_module_title",
+    "value" : "质检记录"
+  }, {
+    "name" : "qi_add_button",
+    "value" : "新增"
+  }, {
+    "name" : "qi_refresh_button",
+    "value" : "刷新"
+  }, {
+    "name" : "qi_search_placeholder",
+    "value" : "搜索记录ID或模型名称..."
+  }, {
+    "name" : "qi_filter_all",
+    "value" : "全部"
+  }, {
+    "name" : "qi_filter_normal",
+    "value" : "正常"
+  }, {
+    "name" : "qi_filter_abnormal",
+    "value" : "异常"
+  }, {
+    "name" : "qi_filter_reviewed",
+    "value" : "待审核"
+  }, {
+    "name" : "qi_sort_latest",
+    "value" : "最新优先"
+  }, {
+    "name" : "qi_sort_earliest",
+    "value" : "最早优先"
+  }, {
+    "name" : "qi_loading",
+    "value" : "正在加载质检数据..."
+  }, {
+    "name" : "qi_no_records",
+    "value" : "暂无质检记录"
+  }, {
+    "name" : "qi_add_record_hint",
+    "value" : "点击\"新增\"按钮添加记录"
+  }, {
+    "name" : "qi_add_record_button",
+    "value" : "新增质检记录"
+  }, {
+    "name" : "qi_total_records",
+    "value" : "共 ${count} 条记录"
+  }, {
+    "name" : "qi_page_info",
+    "value" : "${current}/${total}"
+  }, {
+    "name" : "qi_detail_title",
+    "value" : "检测记录详情"
+  }, {
+    "name" : "qi_delete",
+    "value" : "删除"
+  }, {
+    "name" : "qi_close",
+    "value" : "关闭"
+  }, {
+    "name" : "qi_basic_info",
+    "value" : "基本信息"
+  }, {
+    "name" : "qi_record_id",
+    "value" : "记录ID"
+  }, {
+    "name" : "qi_detection_time",
+    "value" : "检测时间"
+  }, {
+    "name" : "qi_device_id",
+    "value" : "设备ID"
+  }, {
+    "name" : "qi_detection_status",
+    "value" : "检测状态"
+  }, {
+    "name" : "qi_defect_count",
+    "value" : "缺陷数量"
+  }, {
+    "name" : "qi_detection_params",
+    "value" : "检测参数"
+  }, {
+    "name" : "qi_used_model",
+    "value" : "使用模型"
+  }, {
+    "name" : "qi_input_size",
+    "value" : "输入尺寸"
+  }, {
+    "name" : "qi_conf_threshold",
+    "value" : "置信度阈值"
+  }, {
+    "name" : "qi_max_results",
+    "value" : "最大结果数"
+  }, {
+    "name" : "qi_detection_results",
+    "value" : "检测结果详情"
+  }, {
+    "name" : "qi_inspection_standard",
+    "value" : "检测标准"
+  }, {
+    "name" : "qi_processing_suggestion",
+    "value" : "处理建议"
+  }, {
+    "name" : "qi_new_record_title",
+    "value" : "新增质检记录"
+  }, {
+    "name" : "qi_cancel",
+    "value" : "取消"
+  }, {
+    "name" : "qi_confirm",
+    "value" : "确定"
+  }, {
+    "name" : "qi_hint_title",
+    "value" : "提示"
+  }, {
+    "name" : "qi_auto_gen_hint",
+    "value" : "质检记录通常由首页的图片检测功能自动生成。"
+  }, {
+    "name" : "qi_suggested_flow",
+    "value" : "建议操作流程："
+  }, {
+    "name" : "qi_flow_step1",
+    "value" : "1. 前往首页进行图片检测"
+  }, {
+    "name" : "qi_flow_step2",
+    "value" : "2. 检测完成后点击\"保存检测结果\""
+  }, {
+    "name" : "qi_flow_step3",
+    "value" : "3. 记录将自动保存到此模块"
+  }, {
+    "name" : "qi_quick_action",
+    "value" : "快速操作"
+  }, {
+    "name" : "qi_go_detection",
+    "value" : "前往首页进行检测"
+  }, {
+    "name" : "qi_delete_confirm_title",
+    "value" : "确认删除"
+  }, {
+    "name" : "qi_delete_confirm_msg",
+    "value" : "确定要删除这条质检记录吗？此操作不可撤销。"
+  }, {
+    "name" : "qi_defect_count_label",
+    "value" : "缺陷数"
+  }, {
+    "name" : "qi_confidence_label",
+    "value" : "置信度"
+  }, {
+    "name" : "qi_model_label",
+    "value" : "使用模型"
+  }, {
+    "name" : "qi_total_label",
+    "value" : "总检测数"
+  }, {
+    "name" : "qi_normal_label",
+    "value" : "正常"
+  }, {
+    "name" : "qi_abnormal_label",
+    "value" : "异常"
+  }, {
+    "name" : "qi_reviewed_label",
+    "value" : "待审核"
+  }, {
+    "name" : "qi_resolved_label",
+    "value" : "已解决"
+  }, {
+    "name" : "qi_unknown_label",
+    "value" : "未知"
+  }, {
+    "name" : "sidebar_cpu_info",
+    "value" : "CPU INFO"
+  }, {
+    "name" : "sidebar_camera_status",
+    "value" : "CAMERA STATUS"
+  }, {
+    "name" : "sidebar_system_status",
+    "value" : "SYSTEM STATUS"
+  }
+
+  ]
+}

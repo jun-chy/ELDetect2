@@ -1,0 +1,71 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\lenovo\\.ohos\\config\\default_ELDetect2_UWwJAe6A9bmQAanWOAZa9S69spJQEL648zuislPY_F8=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "000000182CB57E7CCAF2943A56898B7D59AC42B692F9BFF5D3AFBD179C4FF28FAF4E3191DE2159C2",
+          "profile": "C:\\Users\\lenovo\\.ohos\\config\\default_ELDetect2_UWwJAe6A9bmQAanWOAZa9S69spJQEL648zuislPY_F8=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\lenovo\\.ohos\\config\\default_ELDetect2_UWwJAe6A9bmQAanWOAZa9S69spJQEL648zuislPY_F8=.p12",
+          "storePassword": "00000018C5B284A9CF8C319CC4D4870508E7E7FBF81D77627AEF05807CB5A239F6B551B26866F594"
+        }
+      }
+    ],
+    //    "products": [
+    //      {
+    //        "name": "default",
+    //        "signingConfig": "default",
+    //        "compatibleSdkVersion": 12,
+    //        "compileSdkVersion": 21,
+    //        "targetSdkVersion": 20,
+    //        "runtimeOS": "OpenHarmony",
+    //        "buildOption": {
+    //          "strictMode": {
+    //            "caseSensitiveCheck": true
+    //          }
+    //        }
+    //      }
+    //    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.1(21)",
+        "compatibleSdkVersion": "6.0.0(20)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": false
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
