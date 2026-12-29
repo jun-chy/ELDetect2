@@ -100,6 +100,8 @@ export struct RealTimeMonitoringVideo  {
   private videoController: VideoController = new VideoController()
   private videoTimerId: number = -1
   private avImageGenerator: media.AVImageGenerator | undefined = undefined
+  private videoFile: fileIo.File | undefined = undefined
+  private videoLoadId: number = 0
   private isProcessingFrame: boolean = false
   private previousFrameDetections: VideoDetectionResult[] = []
   private logScroller: Scroller = new Scroller()
@@ -113,16 +115,33 @@ export struct RealTimeMonitoringVideo  {
     this.addLog('请先选择本地视频，再点击开始检测')
   }
 
-  async aboutToDisappear() {
-    this.stopLocalVideoDetection(false)
-
-    if (this.avImageGenerator) {
-      try {
-        await this.avImageGenerator.release()
-      } catch (_) {
+  private async releaseVideoSource(generator: media.AVImageGenerator | undefined,
+    file: fileIo.File | undefined): Promise<void> {
+    try {
+      await generator?.release()
+    } catch (_) {
+    } finally {
+      if (file) {
+        try {
+          await fileIo.close(file)
+        } catch (_) {
+        }
       }
-      this.avImageGenerator = undefined
     }
+  }
+
+  private async clearVideoSource(): Promise<void> {
+    const generator: media.AVImageGenerator | undefined = this.avImageGenerator
+    const file: fileIo.File | undefined = this.videoFile
+    this.avImageGenerator = undefined
+    this.videoFile = undefined
+    await this.releaseVideoSource(generator, file)
+  }
+
+  async aboutToDisappear() {
+    this.videoLoadId++
+    this.stopLocalVideoDetection(false)
+    await this.clearVideoSource()
 
     this.deleteTempFrame(this.latestFrameUri)
     this.latestFrameUri = ''
@@ -261,6 +280,7 @@ export struct RealTimeMonitoringVideo  {
 
 
   async openVideoGallery(): Promise<void> {
+    let loadId: number = this.videoLoadId
     try {
       const photoPicker = new photoAccessHelper.PhotoViewPicker()
       const options = new photoAccessHelper.PhotoSelectOptions()
@@ -269,6 +289,9 @@ export struct RealTimeMonitoringVideo  {
       options.maxSelectNumber = 1
 
       const result = await photoPicker.select(options)
+      if (loadId !== this.videoLoadId) {
+        return
+      }
       const uris: Array<string> = result.photoUris
 
       if (!uris || uris.length === 0) {
@@ -277,6 +300,8 @@ export struct RealTimeMonitoringVideo  {
         return
       }
 
+      this.videoLoadId++
+      loadId = this.videoLoadId
       this.stopLocalVideoDetection(false)
 
       this.localVideoUri = uris[0]
@@ -287,26 +312,47 @@ export struct RealTimeMonitoringVideo  {
       this.deleteTempFrame(this.latestFrameUri)
       this.latestFrameUri = ''
 
+      let file: fileIo.File | undefined = undefined
+      let generator: media.AVImageGenerator | undefined = undefined
       try {
-        if (this.avImageGenerator) {
-          await this.avImageGenerator.release()
-          this.avImageGenerator = undefined
+        await this.clearVideoSource()
+        if (loadId !== this.videoLoadId) {
+          return
         }
-
-        this.avImageGenerator = await media.createAVImageGenerator()
-
-        const file = fileIo.openSync(this.localVideoUri, fileIo.OpenMode.READ_ONLY)
-        this.avImageGenerator.fdSrc = { fd: file.fd }
+        file = await fileIo.open(uris[0], fileIo.OpenMode.READ_ONLY)
+        if (loadId !== this.videoLoadId) {
+          return
+        }
+        generator = await media.createAVImageGenerator()
+        if (loadId !== this.videoLoadId) {
+          return
+        }
+        const source: media.AVFileDescriptor = { fd: file.fd }
+        generator.fdSrc = source
+        this.avImageGenerator = generator
+        this.videoFile = file
+        generator = undefined
+        file = undefined
 
         this.addLog('成功从相册加载本地视频')
         this.hasVideoLoaded = true
       } catch (err) {
-        const error = err as BusinessError
+        if (loadId !== this.videoLoadId) {
+          return
+        }
+        const error: BusinessError = err as BusinessError
         this.addLog(`AVImageGenerator 初始化失败: ${error.code}`)
         this.hasVideoLoaded = false
+      } finally {
+        if (file) {
+          await this.releaseVideoSource(generator, file)
+        }
       }
     } catch (err) {
-      const error = err as BusinessError
+      if (loadId !== this.videoLoadId) {
+        return
+      }
+      const error: BusinessError = err as BusinessError
       this.addLog(`打开相册失败: ${error.code}`)
       this.hasVideoLoaded = false
     }

@@ -1036,20 +1036,26 @@ export struct LocalVideoView {
     this.lastDetectTime = Date.now();
 
     let tempFile: string = '';
+    let openedFile: fileIo.File | undefined = undefined;
+    let avImageGenerator: media.AVImageGenerator | undefined = undefined;
+    let pixelMap: image.PixelMap | undefined = undefined;
 
     try {
       const context = this.getAbilityContext();
 
-      const openedFile = fileIo.openSync(this.videoUri, fileIo.OpenMode.READ_ONLY);
-      const fd: number = openedFile.fd;
+      const uri: string = this.videoUri;
+      openedFile = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
+      if (this.isReleased || !this.enableDetect || this.videoUri !== uri) {
+        return;
+      }
 
       const avFileDescriptor: media.AVFileDescriptor = {
-        fd: fd,
+        fd: openedFile.fd,
         offset: 0,
         length: -1
       };
 
-      const avImageGenerator: media.AVImageGenerator = await media.createAVImageGenerator();
+      avImageGenerator = await media.createAVImageGenerator();
       avImageGenerator.fdSrc = avFileDescriptor;
 
       tempFile = `${context.cacheDir}/temp_video_frame_${this.index}_${Date.now()}.jpg`;
@@ -1061,7 +1067,7 @@ export struct LocalVideoView {
         height: 640
       };
 
-      const pixelMap: image.PixelMap = await avImageGenerator.fetchFrameByTime(timeUs, queryOption, param);
+      pixelMap = await avImageGenerator.fetchFrameByTime(timeUs, queryOption, param);
 
       const packOpts: image.PackingOption = {
         format: 'image/jpeg',
@@ -1160,15 +1166,23 @@ export struct LocalVideoView {
       }
 
       this.currentFrameTimeUs += this.frameStepUs;
-
-      await avImageGenerator.release();
-      fileIo.closeSync(fd);
     } catch (error) {
       const err: BusinessError = error as BusinessError;
       this.statusText = `视频检测异常: ${err.code} ${err.message ?? ''}`;
       this.detectInfo.detections = []
       this.detectInfo.statusText = '检测异常'
     } finally {
+      try {
+        await pixelMap?.release();
+      } catch (_) {}
+      try {
+        await avImageGenerator?.release();
+      } catch (_) {}
+      try {
+        if (openedFile) {
+          await fileIo.close(openedFile);
+        }
+      } catch (_) {}
       try {
         if (tempFile) {
           fileIo.unlinkSync(tempFile);
